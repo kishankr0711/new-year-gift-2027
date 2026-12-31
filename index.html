@@ -1,0 +1,2521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#e6d9c4">
+  <title>Arushi, tumhare liye kuch hai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wood-dark: #5e3f28;
+      --wood-mid: #7d583a;
+      --wood-warm: #99704c;
+      --wood-light: #b68e68;
+      --linen: #efe5d5;
+      --linen-deep: #e2d4be;
+      --paper: #fdf8ef;
+      --paper-warm: #f6ecda;
+      --paper-edge: #dfd0b8;
+      --blue-deep: #466c8c;
+      --blue-rose: #6b96b8;
+      --blue-soft: #96b9d4;
+      --blue-pale: #d3e3ef;
+      --lily: #fcfbf7;
+      --lily-shade: #ece6d8;
+      --sage: #6c8067;
+      --sage-soft: #8ea187;
+      --gold: #c79838;
+      --gold-light: #e2bd69;
+      --gold-dark: #8e6718;
+      --rose-muted: #b86a62;
+      --ink: #3b2a1e;
+      --ink-soft: #5b4332;
+      --ink-muted: #7e6450;
+      --font-hand: "Dancing Script", "Segoe Script", "Bradley Hand", "Brush Script MT", cursive;
+      --font-ui: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      width: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: var(--font-ui);
+      color: var(--ink);
+      background-color: var(--wood-mid);
+      background-image:
+        linear-gradient(122deg, rgba(255, 246, 218, 0.24) 0%, rgba(255, 246, 218, 0.08) 28%, rgba(255, 246, 218, 0) 56%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(62, 38, 22, 0.14) 0px,
+          rgba(62, 38, 22, 0.14) 2px,
+          transparent 2px,
+          transparent 96px
+        ),
+        repeating-linear-gradient(
+          180deg,
+          rgba(255, 232, 200, 0.04) 0px,
+          rgba(255, 232, 200, 0.04) 3px,
+          rgba(48, 28, 14, 0.05) 3px,
+          rgba(48, 28, 14, 0.05) 7px
+        ),
+        linear-gradient(180deg, #8b6545 0%, #755136 52%, #63422a 100%);
+      background-attachment: scroll;
+      line-height: 1.5;
+    }
+
+    button {
+      font-family: var(--font-ui);
+      color: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    [role="button"]:focus-visible {
+      outline: 3px solid var(--gold-light);
+      outline-offset: 3px;
+    }
+
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Desk linen mat underneath the app stage */
+    .desk-wrapper {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 14px 32px;
+    }
+
+    .linen-runner {
+      position: relative;
+      width: 100%;
+      max-width: 780px;
+      min-height: calc(100svh - 48px);
+      display: flex;
+      flex-direction: column;
+      background-color: var(--linen);
+      background-image:
+        linear-gradient(132deg, rgba(255, 250, 234, 0.42) 0%, rgba(255, 250, 234, 0) 48%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(125, 96, 66, 0.045) 0px,
+          rgba(125, 96, 66, 0.045) 1px,
+          transparent 1px,
+          transparent 6px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(125, 96, 66, 0.045) 0px,
+          rgba(125, 96, 66, 0.045) 1px,
+          transparent 1px,
+          transparent 6px
+        );
+      border-radius: 10px;
+      border: 1px solid rgba(130, 102, 74, 0.25);
+      box-shadow:
+        0 14px 28px rgba(34, 20, 10, 0.34),
+        0 2px 6px rgba(34, 20, 10, 0.18),
+        inset 0 0 0 7px rgba(255, 250, 240, 0.32);
+      padding: 14px 16px 28px;
+    }
+
+    /* Subtle top stitched edge navigation (hidden on opening screen) */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      margin-bottom: 4px;
+      transition: opacity 0.3s ease;
+    }
+
+    .top-nav.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .back-btn {
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(91, 67, 50, 0.22);
+      border-radius: 50%;
+      background: rgba(253, 248, 239, 0.78);
+      color: var(--ink-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      line-height: 1;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .back-btn:active {
+      transform: scale(0.93);
+    }
+
+    .step-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding-right: 4px;
+    }
+
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ink-muted);
+      opacity: 0.26;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .step-dot.is-active {
+      opacity: 0.88;
+      background: var(--gold-dark);
+      transform: scale(1.28);
+    }
+
+    .step-dot.is-done {
+      opacity: 0.55;
+      background: var(--blue-rose);
+    }
+
+    /* Falling petals layer (max 12 petals, transform + opacity only) */
+    .petals-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 40;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .petals-layer.is-active {
+      opacity: 1;
+    }
+
+    .petal {
+      position: absolute;
+      top: -40px;
+      width: 18px;
+      height: 18px;
+      opacity: 0;
+      animation-name: petal-fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      animation-play-state: paused;
+    }
+
+    .petals-layer.is-active .petal {
+      animation-play-state: running;
+    }
+
+    @keyframes petal-fall {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+      10% {
+        opacity: 0.9;
+      }
+      45% {
+        transform: translate3d(26px, 44vh, 0) rotate(130deg);
+      }
+      78% {
+        opacity: 0.85;
+        transform: translate3d(-18px, 80vh, 0) rotate(245deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(12px, 108vh, 0) rotate(330deg);
+      }
+    }
+
+    /* Individual petal timings (10 petals total, <= 12) */
+    .petal:nth-child(1)  { left: 6%;  width: 15px; height: 15px; animation-duration: 9.2s;  animation-delay: -1.2s; }
+    .petal:nth-child(2)  { left: 16%; width: 19px; height: 19px; animation-duration: 11.4s; animation-delay: -5.0s; }
+    .petal:nth-child(3)  { left: 28%; width: 14px; height: 14px; animation-duration: 8.8s;  animation-delay: -2.6s; }
+    .petal:nth-child(4)  { left: 40%; width: 18px; height: 18px; animation-duration: 10.6s; animation-delay: -7.1s; }
+    .petal:nth-child(5)  { left: 52%; width: 16px; height: 16px; animation-duration: 9.6s;  animation-delay: -3.4s; }
+    .petal:nth-child(6)  { left: 63%; width: 17px; height: 17px; animation-duration: 12.1s; animation-delay: -0.5s; }
+    .petal:nth-child(7)  { left: 74%; width: 15px; height: 15px; animation-duration: 9.9s;  animation-delay: -6.2s; }
+    .petal:nth-child(8)  { left: 84%; width: 20px; height: 20px; animation-duration: 11.0s; animation-delay: -4.1s; }
+    .petal:nth-child(9)  { left: 92%; width: 14px; height: 14px; animation-duration: 10.2s; animation-delay: -8.3s; }
+    .petal:nth-child(10) { left: 47%; width: 16px; height: 16px; animation-duration: 13.0s; animation-delay: -9.7s; }
+
+    /* Screen system */
+    .screens {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 0.85, 0.35, 1);
+    }
+
+    .screen.is-mounted {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .screen.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      min-width: 168px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 2px solid var(--gold-dark);
+      background-color: var(--paper);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      box-shadow: 0 4px 0 var(--gold-dark), 0 8px 14px rgba(59, 42, 30, 0.16);
+      transition: transform 0.16s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translate3d(0, -1px, 0);
+    }
+
+    .btn-primary:active {
+      transform: translate3d(0, 3px, 0);
+    }
+
+    .btn-warm {
+      background-color: var(--blue-rose);
+      border-color: var(--blue-deep);
+      color: #fdfbf7;
+      box-shadow: 0 4px 0 var(--blue-deep), 0 8px 14px rgba(45, 70, 92, 0.2);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1.5px dashed rgba(91, 67, 50, 0.42);
+      background: rgba(253, 248, 239, 0.7);
+      color: var(--ink-soft);
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.16s ease, opacity 0.2s ease;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.96);
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 10px 12px;
+      min-height: 44px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--blue-deep);
+      text-decoration: underline;
+      text-decoration-style: wavy;
+      text-underline-offset: 4px;
+      transition: opacity 0.2s ease, transform 0.16s ease;
+    }
+
+    .link-btn:active {
+      opacity: 0.7;
+      transform: scale(0.97);
+    }
+
+    /* Handmade underline & titles */
+    .heading-hand {
+      font-family: var(--font-hand);
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .underline-svg {
+      width: 190px;
+      height: 14px;
+      margin: 6px auto 0;
+      color: var(--blue-rose);
+    }
+
+    /* =========================
+       SCREEN 1: CUTE OPENING
+       ========================= */
+    .opening-wrap {
+      padding: 18px 8px 24px;
+      max-width: 440px;
+      width: 100%;
+    }
+
+    .kitten-peek-box {
+      width: 224px;
+      margin: 0 auto 14px;
+      transform: rotate(-1.2deg);
+    }
+
+    .kitten-bob {
+      animation: kitten-breathe 3.8s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    @keyframes kitten-breathe {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -4px, 0); }
+    }
+
+    /* Blinking eyelids using scaleY + opacity only */
+    .kitten-lids {
+      transform-box: fill-box;
+      transform-origin: center top;
+      animation: kitten-blink 4.6s ease-in-out infinite;
+    }
+
+    @keyframes kitten-blink {
+      0%, 42%, 48%, 90%, 96%, 100% {
+        opacity: 0;
+        transform: scaleY(0.1);
+      }
+      44%, 46%, 92%, 94% {
+        opacity: 1;
+        transform: scaleY(1);
+      }
+    }
+
+    .opening-title {
+      font-family: var(--font-hand);
+      font-size: clamp(32px, 8.6vw, 44px);
+      font-weight: 700;
+      color: var(--ink);
+      margin: 4px 0 0;
+      line-height: 1.24;
+    }
+
+    .opening-cta {
+      margin-top: 28px;
+    }
+
+    /* =========================
+       SCREEN 2: SEALED ENVELOPE
+       ========================= */
+    .envelope-screen-wrap {
+      padding: 10px 6px 24px;
+      max-width: 460px;
+      width: 100%;
+    }
+
+    .envelope-title {
+      font-family: var(--font-hand);
+      font-size: clamp(27px, 7.2vw, 35px);
+      margin: 0 0 118px;
+      color: var(--ink);
+    }
+
+    .envelope-stage {
+      position: relative;
+      width: 100%;
+      max-width: 284px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      transform: rotate(-1.4deg);
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 300 / 196;
+      flex-shrink: 0;
+    }
+
+    /* Back face of envelope */
+    .env-back {
+      position: absolute;
+      inset: 0;
+      background-color: #ebe0cc;
+      border-radius: 6px;
+      border: 1.5px solid #c9b79c;
+      box-shadow: 0 14px 24px rgba(59, 42, 30, 0.22);
+      z-index: 1;
+    }
+
+    /* Rising letter inside */
+    .env-letter {
+      position: absolute;
+      left: 5.5%;
+      right: 5.5%;
+      top: 6%;
+      bottom: 8%;
+      background-color: var(--paper);
+      border: 1.5px solid #dacab1;
+      border-radius: 4px;
+      padding: 14px 16px;
+      text-align: left;
+      z-index: 2;
+      box-shadow: 0 2px 8px rgba(59, 42, 30, 0.12);
+      opacity: 0;
+      transform: translate3d(0, 6px, 0);
+      transition: transform 0.85s cubic-bezier(0.22, 0.88, 0.34, 1), opacity 0.18s ease;
+      background-image: repeating-linear-gradient(
+        180deg,
+        transparent 0px,
+        transparent 23px,
+        rgba(140, 118, 92, 0.14) 23px,
+        rgba(140, 118, 92, 0.14) 24px
+      );
+      cursor: pointer;
+    }
+
+    .env-letter-hi {
+      font-family: var(--font-hand);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 6px;
+    }
+
+    .env-letter-lines {
+      font-family: var(--font-hand);
+      font-size: 16px;
+      color: var(--ink-soft);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Front pocket flaps */
+    .env-front {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Top flap (hinged) */
+    .env-flap-wrap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 55%;
+      transform-origin: 50% 0%;
+      z-index: 4;
+      transition: transform 0.68s cubic-bezier(0.32, 0.72, 0.36, 1), opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .env-flap-wrap svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Wax seal button */
+    .wax-seal-btn {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      width: 78px;
+      height: 78px;
+      margin: -39px 0 0 -39px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.25s ease;
+    }
+
+    .wax-seal-btn:hover {
+      transform: translate3d(0, -2px, 0) scale(1.04);
+    }
+
+    .wax-seal-btn:active {
+      transform: scale(0.95);
+    }
+
+    .dried-flower {
+      position: absolute;
+      top: 15%;
+      left: 50%;
+      width: 98px;
+      margin-left: -34px;
+      pointer-events: none;
+      z-index: 5;
+      transform: rotate(22deg);
+      transform-origin: 28% 85%;
+      transition: transform 0.55s ease, opacity 0.45s ease;
+    }
+
+    .seal-intact {
+      position: absolute;
+      inset: 0;
+      width: 78px;
+      height: 78px;
+      opacity: 1;
+      transition: opacity 0.08s ease;
+    }
+
+    .seal-half {
+      position: absolute;
+      inset: 0;
+      width: 78px;
+      height: 78px;
+      opacity: 0;
+      transition: transform 0.52s cubic-bezier(0.25, 0.8, 0.35, 1), opacity 0.42s ease 0.14s;
+    }
+
+    .seal-crack-line {
+      position: absolute;
+      inset: 0;
+      width: 78px;
+      height: 78px;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      pointer-events: none;
+    }
+
+    /* Open states triggered by JS */
+    .envelope-body.is-cracking .seal-intact {
+      opacity: 0;
+    }
+
+    .envelope-body.is-cracking .seal-half {
+      opacity: 1;
+    }
+
+    .envelope-body.is-cracking .seal-crack-line {
+      opacity: 1;
+    }
+
+    .envelope-body.is-cracking .wax-seal-btn {
+      pointer-events: none;
+    }
+
+    .envelope-body.is-cracked .seal-left {
+      transform: translate3d(-16px, 8px, 0) rotate(-18deg);
+      opacity: 0;
+    }
+
+    .envelope-body.is-cracked .seal-right {
+      transform: translate3d(16px, 10px, 0) rotate(20deg);
+      opacity: 0;
+    }
+
+    .envelope-body.is-cracked .seal-crack-line {
+      opacity: 0;
+    }
+
+    .envelope-body.is-cracked .dried-flower {
+      transform: translate3d(12px, -16px, 0) rotate(36deg);
+      opacity: 0;
+    }
+
+    .envelope-body.is-flap-open .env-flap-wrap {
+      transform: perspective(650px) rotateX(176deg);
+      z-index: 1;
+    }
+
+    .envelope-body.is-flap-open .env-letter {
+      opacity: 1;
+    }
+
+    .envelope-body.is-letter-up .env-letter {
+      opacity: 1;
+      transform: translate3d(0, -56px, 0);
+    }
+
+    .env-hint {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin: 4px 0 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .env-skip-btn {
+      margin-top: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(0, 8px, 0);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .env-skip-btn.is-shown {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* =========================
+       SCREEN 3: NEW YEAR MESSAGE
+       ========================= */
+    .ny-wrap {
+      padding: 16px 6px 26px;
+      max-width: 480px;
+      width: 100%;
+    }
+
+    .ny-title {
+      font-family: var(--font-hand);
+      font-size: clamp(34px, 9.2vw, 48px);
+      font-weight: 700;
+      color: var(--ink);
+      margin: 6px 0 0;
+      line-height: 1.22;
+    }
+
+    .vine-divider {
+      width: 210px;
+      height: 28px;
+      margin: 14px auto 20px;
+    }
+
+    .countdown-card {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+      max-width: 320px;
+      background-color: var(--paper);
+      border: 1.5px solid var(--paper-edge);
+      border-radius: 6px;
+      padding: 18px 14px 16px;
+      margin: 0 auto 28px;
+      transform: rotate(0.9deg);
+      box-shadow: 0 8px 18px rgba(59, 42, 30, 0.13);
+    }
+
+    .washi-tape {
+      position: absolute;
+      height: 20px;
+      width: 82px;
+      top: -10px;
+      left: 50%;
+      margin-left: -41px;
+      opacity: 0.86;
+      border-radius: 1px;
+      clip-path: polygon(2% 0%, 98% 0%, 100% 18%, 97% 35%, 100% 54%, 97% 74%, 100% 100%, 0% 100%, 3% 76%, 0% 52%, 3% 30%, 0% 12%);
+      box-shadow: 0 1px 3px rgba(59, 42, 30, 0.14);
+      pointer-events: none;
+    }
+
+    .tape-blue {
+      background-color: rgba(139, 178, 207, 0.82);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.25) 0px,
+        rgba(255, 255, 255, 0.25) 4px,
+        transparent 4px,
+        transparent 8px
+      );
+      transform: rotate(-2.5deg);
+    }
+
+    .tape-linen {
+      background-color: rgba(218, 198, 166, 0.86);
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(255, 252, 245, 0.28) 0px,
+        rgba(255, 252, 245, 0.28) 4px,
+        transparent 4px,
+        transparent 9px
+      );
+      transform: rotate(2deg);
+    }
+
+    .tape-sage {
+      background-color: rgba(154, 176, 146, 0.82);
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.22) 0px,
+        rgba(255, 255, 255, 0.22) 3px,
+        transparent 3px,
+        transparent 7px
+      );
+      transform: rotate(-1.5deg);
+    }
+
+    .tape-gold {
+      background-color: rgba(220, 189, 118, 0.84);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 250, 232, 0.28) 0px,
+        rgba(255, 250, 232, 0.28) 4px,
+        transparent 4px,
+        transparent 8px
+      );
+      transform: rotate(2.4deg);
+    }
+
+    .tape-rose {
+      background-color: rgba(206, 152, 144, 0.82);
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(255, 248, 245, 0.28) 0px,
+        rgba(255, 248, 245, 0.28) 4px,
+        transparent 4px,
+        transparent 9px
+      );
+      transform: rotate(-2deg);
+    }
+
+    .countdown-grid {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-box {
+      min-width: 58px;
+      background: #f5ecdc;
+      border: 1px solid #dfd0b6;
+      border-radius: 5px;
+      padding: 8px 6px 6px;
+    }
+
+    .cd-num {
+      display: block;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--blue-deep);
+      line-height: 1.05;
+    }
+
+    .cd-lbl {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .cd-sep {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      margin-top: -12px;
+    }
+
+    .cd-zero-msg {
+      font-family: var(--font-hand);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--blue-deep);
+      margin: 2px 0;
+      line-height: 1.28;
+    }
+
+    .cd-note {
+      margin: 10px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* =========================
+       SCREEN 4: THE LETTER
+       ========================= */
+    .letter-screen-wrap {
+      width: 100%;
+      max-width: 600px;
+      padding: 8px 0 20px;
+    }
+
+    .letter-top-actions {
+      display: flex;
+      justify-content: flex-end;
+      width: 100%;
+      margin-bottom: 10px;
+      padding-right: 4px;
+    }
+
+    .letter-paper {
+      position: relative;
+      width: 100%;
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(90deg, rgba(184, 106, 98, 0.16) 0px, rgba(184, 106, 98, 0.16) 1px, transparent 1px),
+        repeating-linear-gradient(
+          180deg,
+          transparent 0px,
+          transparent 35px,
+          rgba(130, 108, 84, 0.1) 35px,
+          rgba(130, 108, 84, 0.1) 36px
+        );
+      background-position: 20px 0, 0 18px;
+      background-size: 100% 100%, 100% 36px;
+      border: 1.5px solid #dccbb0;
+      border-radius: 5px;
+      padding: 34px 20px 30px 28px;
+      text-align: left;
+      transform: rotate(-0.35deg);
+      box-shadow:
+        0 12px 24px rgba(59, 42, 30, 0.16),
+        0 2px 6px rgba(59, 42, 30, 0.08);
+    }
+
+    .letter-p {
+      font-family: var(--font-hand);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.56;
+      color: var(--ink);
+      margin: 0 0 18px;
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .letter-p.is-hidden {
+      display: none;
+    }
+
+    .letter-p.is-shown {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .letter-salutation {
+      font-size: 27px;
+      font-weight: 700;
+      color: var(--blue-deep);
+      margin-bottom: 16px;
+    }
+
+    .letter-sign-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      margin-top: 22px;
+      padding-top: 6px;
+    }
+
+    .letter-sign-block .letter-p {
+      margin-bottom: 0;
+    }
+
+    .fountain-pen {
+      width: 118px;
+      flex-shrink: 0;
+      align-self: flex-end;
+      opacity: 0.92;
+      transform: rotate(-8deg);
+      margin-top: -18px;
+      margin-bottom: -4px;
+    }
+
+    .letter-controls {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .letter-progress-txt {
+      width: 100%;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin: 2px 0 0;
+    }
+
+    /* =========================
+       SCREEN 5: TUMHARA 2026
+       ========================= */
+    .polaroids-wrap {
+      width: 100%;
+      max-width: 680px;
+      padding: 6px 4px 20px;
+    }
+
+    .section-title {
+      font-family: var(--font-hand);
+      font-size: clamp(32px, 8.5vw, 42px);
+      font-weight: 700;
+      margin: 2px 0 0;
+      color: var(--ink);
+    }
+
+    .polaroid-list {
+      margin: 26px auto 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
+      width: 100%;
+    }
+
+    .polaroid {
+      position: relative;
+      margin: 0;
+      width: 100%;
+      max-width: 282px;
+      background-color: #fffdf8;
+      border: 1px solid #dfd3bf;
+      border-radius: 3px;
+      padding: 13px 13px 18px;
+      box-shadow:
+        0 10px 20px rgba(59, 42, 30, 0.16),
+        0 2px 4px rgba(59, 42, 30, 0.08);
+    }
+
+    .polaroid:nth-child(1) { transform: rotate(-1.8deg); }
+    .polaroid:nth-child(2) { transform: rotate(1.6deg); }
+    .polaroid:nth-child(3) { transform: rotate(-1.3deg); }
+    .polaroid:nth-child(4) { transform: rotate(1.9deg); }
+    .polaroid:nth-child(5) { transform: rotate(-1.1deg); }
+
+    .polaroid-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background-color: #f5ede0;
+      border: 1px solid #e4d8c4;
+      border-radius: 2px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .polaroid-doodle {
+      width: 100%;
+      height: 100%;
+    }
+
+    .polaroid-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    .polaroid-photo.pos-1 { object-position: center 16%; }
+    .polaroid-photo.pos-2 { object-position: center 28%; }
+    .polaroid-photo.pos-3 { object-position: center 18%; }
+    .polaroid-photo.pos-4 { object-position: center 18%; }
+    .polaroid-photo.pos-5 { object-position: center 14%; }
+
+    .polaroid-photo.is-loaded {
+      opacity: 1;
+    }
+
+    .polaroid-caption {
+      font-family: var(--font-hand);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 13px 4px 0;
+      line-height: 1.28;
+      text-align: center;
+    }
+
+    /* =========================
+       SCREEN 6: BOUQUET GIFT
+       ========================= */
+    .bouquet-wrap {
+      width: 100%;
+      max-width: 480px;
+      padding: 6px 4px 22px;
+    }
+
+    .bouquet-hint {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin: 10px 0 4px;
+    }
+
+    .bouquet-stage {
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto 10px;
+    }
+
+    .bloom-flower {
+      cursor: pointer;
+      transform-box: fill-box;
+      transform-origin: center center;
+      opacity: 0;
+      transform: scale(0.35);
+      transition: transform 0.65s cubic-bezier(0.22, 1.15, 0.36, 1), opacity 0.45s ease;
+      outline: none;
+    }
+
+    .screen.is-visible .bloom-flower {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .screen.is-visible .bloom-flower.b1 { transition-delay: 0.12s; }
+    .screen.is-visible .bloom-flower.b2 { transition-delay: 0.28s; }
+    .screen.is-visible .bloom-flower.b3 { transition-delay: 0.44s; }
+    .screen.is-visible .bloom-flower.b4 { transition-delay: 0.6s; }
+
+    .bloom-flower.is-popped {
+      animation: flower-pop 0.48s ease;
+    }
+
+    @keyframes flower-pop {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(1.13); }
+      100% { transform: scale(1); }
+    }
+
+    .bloom-flower:focus-visible .flower-focus-ring {
+      opacity: 0.75;
+    }
+
+    .flower-focus-ring {
+      opacity: 0;
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 2.5;
+      stroke-dasharray: 5 4;
+      pointer-events: none;
+    }
+
+    .flower-note-card {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      min-height: 92px;
+      margin: 4px auto 14px;
+      padding: 18px 18px 16px;
+      background-color: var(--paper);
+      border: 1.5px solid #dacab1;
+      border-radius: 6px;
+      transform: rotate(-0.8deg);
+      box-shadow: 0 8px 18px rgba(59, 42, 30, 0.13);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .note-tag-hole {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--linen-deep);
+      border: 1.5px solid #b9a487;
+    }
+
+    .flower-note-text {
+      font-family: var(--font-hand);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.3;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .flower-note-text.is-placeholder {
+      font-family: var(--font-ui);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .flower-note-text.is-swapping {
+      opacity: 0;
+      transform: translate3d(0, 6px, 0);
+    }
+
+    .flower-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin: 2px 0 22px;
+    }
+
+    .flower-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1.5px solid var(--blue-rose);
+      background: transparent;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .flower-dot.is-seen {
+      background: var(--blue-rose);
+      transform: scale(1.15);
+    }
+
+    /* =========================
+       SCREEN 7: ENDING
+       ========================= */
+    .ending-wrap {
+      width: 100%;
+      max-width: 460px;
+      padding: 12px 6px 26px;
+    }
+
+    .ending-title {
+      font-family: var(--font-hand);
+      font-size: clamp(32px, 8.8vw, 44px);
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink);
+      line-height: 1.24;
+    }
+
+    .happy-kitten-box {
+      width: 220px;
+      margin: 14px auto 16px;
+      position: relative;
+    }
+
+    .cat-happy-eyes {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .cat-normal-eyes {
+      opacity: 1;
+      transition: opacity 0.25s ease;
+    }
+
+    .cat-happy-paws {
+      opacity: 0;
+      transform: translate3d(0, 6px, 0);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .cat-tail {
+      transform-box: fill-box;
+      transform-origin: 12% 85%;
+    }
+
+    .cat-float-heart {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+    }
+
+    .ending-wrap.is-yay .cat-normal-eyes {
+      opacity: 0;
+    }
+
+    .ending-wrap.is-yay .cat-happy-eyes {
+      opacity: 1;
+    }
+
+    .ending-wrap.is-yay .cat-happy-paws {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .ending-wrap.is-yay .happy-kitten-svg {
+      animation: happy-hop 1.4s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    .ending-wrap.is-yay .cat-tail {
+      animation: tail-wag 0.9s ease-in-out infinite;
+    }
+
+    .ending-wrap.is-yay .h1 {
+      animation: heart-rise 2.4s ease-out infinite;
+    }
+
+    .ending-wrap.is-yay .h2 {
+      animation: heart-rise 2.8s ease-out 0.8s infinite;
+    }
+
+    @keyframes happy-hop {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -8px, 0); }
+    }
+
+    @keyframes tail-wag {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    @keyframes heart-rise {
+      0% { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.8); }
+      25% { opacity: 0.92; }
+      100% { opacity: 0; transform: translate3d(0, -28px, 0) scale(1.05); }
+    }
+
+    .ending-choices {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .ending-choices .btn-primary {
+      min-width: 144px;
+      padding: 13px 22px;
+    }
+
+    .ending-yay-box {
+      display: none;
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .ending-wrap.is-yay .ending-choices {
+      display: none;
+    }
+
+    .ending-wrap.is-yay .ending-yay-box {
+      display: block;
+    }
+
+    .ending-wrap.is-yay-shown .ending-yay-box {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .yay-heading {
+      font-family: var(--font-hand);
+      font-size: clamp(34px, 9vw, 46px);
+      font-weight: 700;
+      color: var(--blue-deep);
+      margin: 4px 0 8px;
+      line-height: 1.22;
+    }
+
+    .yay-sub {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin: 0 0 22px;
+    }
+
+    .ending-footer-link {
+      margin-top: 14px;
+    }
+
+    /* Desktop polish */
+    @media (min-width: 720px) {
+      .desk-wrapper {
+        padding: 32px 24px 48px;
+      }
+
+      .linen-runner {
+        padding: 20px 36px 40px;
+        min-height: calc(100svh - 80px);
+      }
+
+      .letter-paper {
+        padding: 44px 42px 38px 50px;
+        background-position: 34px 0, 0 22px;
+      }
+
+      .letter-p {
+        font-size: 24px;
+      }
+
+      .letter-salutation {
+        font-size: 30px;
+      }
+
+      .letter-sign-block {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+
+      .fountain-pen {
+        width: 132px;
+        align-self: auto;
+        margin-top: 0;
+      }
+
+      .polaroid-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 28px 26px;
+      }
+
+      .polaroid {
+        max-width: 268px;
+      }
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .kitten-bob,
+      .kitten-lids,
+      .petal,
+      .bloom-flower.is-popped,
+      .ending-wrap.is-yay .happy-kitten-svg,
+      .ending-wrap.is-yay .cat-tail,
+      .ending-wrap.is-yay .h1,
+      .ending-wrap.is-yay .h2 {
+        animation: none !important;
+      }
+      .petals-layer {
+        display: none !important;
+      }
+      .screen,
+      .env-flap-wrap,
+      .env-letter,
+      .seal-half,
+      .dried-flower,
+      .letter-p,
+      .bloom-flower,
+      .flower-note-text,
+      .ending-yay-box {
+        transition-duration: 0.08s !important;
+      }
+      .bloom-flower {
+        opacity: 1 !important;
+        transform: scale(1) !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Lightweight falling petals (10 total, transform + opacity only) -->
+  <div class="petals-layer" id="petalsLayer" aria-hidden="true">
+    <div class="petal"><svg viewBox="0 0 20 20"><path d="M10 1 C15 3, 18 9, 13 16 C11 19, 8 19, 6 16 C2 10, 4 3, 10 1 Z" fill="#8cb3cf" opacity="0.88"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 20 20"><path d="M10 1 C15 3, 18 9, 13 16 C11 19, 8 19, 6 16 C2 10, 4 3, 10 1 Z" fill="#fcfaf5" stroke="#dfd6c5" stroke-width="0.8"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 20 20"><path d="M10 1 C15 3, 18 9, 13 16 C11 19, 8 19, 6 16 C2 10, 4 3, 10 1 Z" fill="#6f98b8" opacity="0.82"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 20 20"><path d="M10 1 C15 3, 18 9, 13 16 C11 19, 8 19, 6 16 C2 10, 4 3, 10 1 Z" fill="#f7efe3" stroke="#d8cbb8" stroke-width="0.8"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 20 20"><path d="M10 1 C15 3, 18 9, 13 16 C11 19, 8 19, 6 16 C2 10, 4 3, 10 1 Z" fill="#9fc0d9" opacity="0.86"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 20 20"><path d="M10 1 C15 3, 18 9, 13 16 C11 19, 8 19, 6 16 C2 10, 4 3, 10 1 Z" fill="#d99d95" opacity="0.68"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 20 20"><path d="M10 1 C15 3, 18 9, 13 16 C11 19, 8 19, 6 16 C2 10, 4 3, 10 1 Z" fill="#fcfaf5" stroke="#dfd6c5" stroke-width="0.8"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 20 20"><path d="M10 1 C15 3, 18 9, 13 16 C11 19, 8 19, 6 16 C2 10, 4 3, 10 1 Z" fill="#7aa3c2" opacity="0.85"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 20 20"><path d="M10 1 C15 3, 18 9, 13 16 C11 19, 8 19, 6 16 C2 10, 4 3, 10 1 Z" fill="#f7efe3" stroke="#d8cbb8" stroke-width="0.8"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 20 20"><path d="M10 1 C15 3, 18 9, 13 16 C11 19, 8 19, 6 16 C2 10, 4 3, 10 1 Z" fill="#95b9d3" opacity="0.82"/></svg></div>
+  </div>
+
+  <div class="desk-wrapper">
+    <main class="linen-runner">
+      <!-- Subtle back button & stitch dots -->
+      <nav class="top-nav is-hidden" id="topNav" aria-label="Letter navigation">
+        <button type="button" class="back-btn" id="backBtn" aria-label="Piche jao">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+        <div class="step-dots" id="stepDots" aria-hidden="true">
+          <span class="step-dot"></span>
+          <span class="step-dot"></span>
+          <span class="step-dot"></span>
+          <span class="step-dot"></span>
+          <span class="step-dot"></span>
+          <span class="step-dot"></span>
+          <span class="step-dot"></span>
+        </div>
+      </nav>
+
+      <div class="screens">
+        <!-- =========================
+             SCREEN 1: CUTE OPENING
+             ========================= -->
+        <section class="screen is-mounted is-visible" id="screen-1" data-step="1" aria-label="Opening">
+          <div class="opening-wrap">
+            <div class="kitten-peek-box">
+              <svg viewBox="0 0 240 198" aria-label="Cute kitten peeking over an envelope" role="img">
+                <!-- Kitten peeking group -->
+                <g class="kitten-bob">
+                  <!-- Left ear -->
+                  <path d="M74 70 L66 28 C66 24 72 22 76 25 L104 49 Z" fill="#fbf3e6" stroke="#3b2a1e" stroke-width="2.8" stroke-linejoin="round"/>
+                  <path d="M78 60 L74 35 L95 52 Z" fill="#e6b7ae" opacity="0.72"/>
+                  <!-- Right ear -->
+                  <path d="M166 70 L174 28 C174 24 168 22 164 25 L136 49 Z" fill="#fbf3e6" stroke="#3b2a1e" stroke-width="2.8" stroke-linejoin="round"/>
+                  <path d="M162 60 L166 35 L145 52 Z" fill="#e6b7ae" opacity="0.72"/>
+                  <!-- Head -->
+                  <ellipse cx="120" cy="88" rx="56" ry="48" fill="#fbf3e6" stroke="#3b2a1e" stroke-width="2.8"/>
+                  <!-- Soft tabby forehead stripes -->
+                  <path d="M111 45 C112 52 112 56 111 60" stroke="#c89e74" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="0.75"/>
+                  <path d="M120 43 C120 51 120 56 120 62" stroke="#c89e74" stroke-width="3.6" stroke-linecap="round" fill="none" opacity="0.75"/>
+                  <path d="M129 45 C128 52 128 56 129 60" stroke="#c89e74" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="0.75"/>
+                  <!-- Rosy cheeks -->
+                  <ellipse cx="82" cy="96" rx="10" ry="6" fill="#e6a99e" opacity="0.55"/>
+                  <ellipse cx="158" cy="96" rx="10" ry="6" fill="#e6a99e" opacity="0.55"/>
+                  <!-- Open eyes -->
+                  <g>
+                    <ellipse cx="97" cy="85" rx="7.2" ry="8.2" fill="#3b2a1e"/>
+                    <circle cx="94.8" cy="82" r="2.5" fill="#fffdf8"/>
+                    <circle cx="99.6" cy="87.5" r="1.2" fill="#fffdf8"/>
+                    <ellipse cx="143" cy="85" rx="7.2" ry="8.2" fill="#3b2a1e"/>
+                    <circle cx="140.8" cy="82" r="2.5" fill="#fffdf8"/>
+                    <circle cx="145.6" cy="87.5" r="1.2" fill="#fffdf8"/>
+                  </g>
+                  <!-- Blinking eyelids -->
+                  <g class="kitten-lids">
+                    <ellipse cx="97" cy="85" rx="9" ry="9.5" fill="#fbf3e6"/>
+                    <path d="M89 85 Q97 90 105 85" stroke="#3b2a1e" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                    <ellipse cx="143" cy="85" rx="9" ry="9.5" fill="#fbf3e6"/>
+                    <path d="M135 85 Q143 90 151 85" stroke="#3b2a1e" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                  </g>
+                  <!-- Nose & mouth -->
+                  <path d="M116 95 C118 93 122 93 124 95 C124 97 121 99.5 120 99.5 C119 99.5 116 97 116 95 Z" fill="#c9857d"/>
+                  <path d="M113 102 C115 106 119 105 120 100.5 C121 105 125 106 127 102" stroke="#3b2a1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <!-- Whiskers -->
+                  <path d="M68 92 L50 88" stroke="#3b2a1e" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+                  <path d="M67 98 L49 99" stroke="#3b2a1e" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+                  <path d="M172 92 L190 88" stroke="#3b2a1e" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+                  <path d="M173 98 L191 99" stroke="#3b2a1e" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+                </g>
+
+                <!-- Envelope base -->
+                <g>
+                  <rect x="24" y="114" width="192" height="74" rx="6" fill="#f7eedf" stroke="#3b2a1e" stroke-width="2.6"/>
+                  <path d="M25 116 L120 157 L215 116" fill="#efe3cf" stroke="#3b2a1e" stroke-width="2.3" stroke-linejoin="round"/>
+                  <path d="M26 186 L92 146" stroke="#c8b498" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M214 186 L148 146" stroke="#c8b498" stroke-width="1.8" stroke-linecap="round"/>
+                  <!-- Tiny gold heart sticker on envelope -->
+                  <path d="M120 166 C120 166 111 160 111 154.5 C111 151.4 113.5 149.5 116 149.5 C118 149.5 119.3 150.7 120 152.2 C120.7 150.7 122 149.5 124 149.5 C126.5 149.5 129 151.4 129 154.5 C129 160 120 166 120 166 Z" fill="#c79838" stroke="#8e6718" stroke-width="1.2"/>
+                </g>
+
+                <!-- Paws resting over top edge -->
+                <g class="kitten-bob">
+                  <ellipse cx="86" cy="116" rx="13" ry="9" fill="#fbf3e6" stroke="#3b2a1e" stroke-width="2.5"/>
+                  <path d="M82 118 L82 122 M89 118 L89 122" stroke="#3b2a1e" stroke-width="1.8" stroke-linecap="round"/>
+                  <ellipse cx="154" cy="116" rx="13" ry="9" fill="#fbf3e6" stroke="#3b2a1e" stroke-width="2.5"/>
+                  <path d="M150 118 L150 122 M157 118 L157 122" stroke="#3b2a1e" stroke-width="1.8" stroke-linecap="round"/>
+                </g>
+              </svg>
+            </div>
+
+            <h1 class="opening-title">Arushi, tumhare liye kuch hai 👀</h1>
+            <svg class="underline-svg" viewBox="0 0 200 14" aria-hidden="true">
+              <path d="M6 9 C52 2, 128 13, 194 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/>
+            </svg>
+
+            <div class="opening-cta">
+              <button type="button" class="btn-primary" data-go="2">Dekhna hai?</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================
+             SCREEN 2: SEALED ENVELOPE
+             ========================= -->
+        <section class="screen" id="screen-2" data-step="2" aria-label="Sealed envelope">
+          <div class="envelope-screen-wrap">
+            <h2 class="envelope-title">Ise araam se kholo</h2>
+
+            <div class="envelope-stage">
+              <div class="envelope-body" id="envelopeBody">
+                <div class="env-back"></div>
+
+                <!-- Letter sliding out -->
+                <div class="env-letter" id="envLetterPeek" role="button" tabindex="0" aria-label="Open letter">
+                  <p class="env-letter-hi">My Dearest Arushi,</p>
+                  <p class="env-letter-lines">Wishing you a Happiest New Year Honey...</p>
+                </div>
+
+                <!-- Front folded pocket flaps -->
+                <svg class="env-front" viewBox="0 0 300 196" preserveAspectRatio="none" aria-hidden="true">
+                  <!-- Left flap -->
+                  <path d="M1 2 L150 99 L1 194 Z" fill="#f3e9d6" stroke="#c8b498" stroke-width="1.4" stroke-linejoin="round"/>
+                  <!-- Right flap -->
+                  <path d="M299 2 L150 99 L299 194 Z" fill="#efe4cf" stroke="#c8b498" stroke-width="1.4" stroke-linejoin="round"/>
+                  <!-- Bottom flap -->
+                  <path d="M2 195 L150 96 L298 195 Z" fill="#f8f0e1" stroke="#c2ad90" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+
+                <!-- Hinged top flap -->
+                <div class="env-flap-wrap">
+                  <svg viewBox="0 0 300 108" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M2 1 L150 96 L298 1 Z" fill="#f5ebda" stroke="#bda788" stroke-width="1.5" stroke-linejoin="round"/>
+                    <path d="M18 4 L150 86 L282 4" fill="none" stroke="rgba(165, 136, 98, 0.25)" stroke-width="1"/>
+                  </svg>
+                </div>
+
+                <!-- Tiny dried white flower tucked under seal -->
+                <svg class="dried-flower" viewBox="0 0 110 86" aria-hidden="true">
+                  <path d="M32 82 C44 58, 58 38, 76 18" stroke="#786b54" stroke-width="2" stroke-linecap="round" fill="none"/>
+                  <path d="M52 49 C64 43, 76 42, 86 43" stroke="#786b54" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                  <path d="M46 56 C40 44, 34 34, 29 24" stroke="#786b54" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+                  <!-- Tiny dried white blossoms -->
+                  <g transform="translate(76 18)">
+                    <circle cx="0" cy="-5.2" r="4.1" fill="#fbf9f3" stroke="#d5cab7" stroke-width="0.75"/>
+                    <circle cx="5.2" cy="-1" r="4.1" fill="#fbf9f3" stroke="#d5cab7" stroke-width="0.75"/>
+                    <circle cx="3" cy="5" r="4.1" fill="#fbf9f3" stroke="#d5cab7" stroke-width="0.75"/>
+                    <circle cx="-3" cy="5" r="4.1" fill="#fbf9f3" stroke="#d5cab7" stroke-width="0.75"/>
+                    <circle cx="-5.2" cy="-1" r="4.1" fill="#fbf9f3" stroke="#d5cab7" stroke-width="0.75"/>
+                    <circle cx="0" cy="0" r="2.7" fill="#d3a84a"/>
+                  </g>
+                  <g transform="translate(86 43) scale(0.78)">
+                    <circle cx="0" cy="-5" r="4" fill="#fbf9f3" stroke="#d5cab7" stroke-width="0.75"/>
+                    <circle cx="5" cy="0" r="4" fill="#fbf9f3" stroke="#d5cab7" stroke-width="0.75"/>
+                    <circle cx="0" cy="5" r="4" fill="#fbf9f3" stroke="#d5cab7" stroke-width="0.75"/>
+                    <circle cx="-5" cy="0" r="4" fill="#fbf9f3" stroke="#d5cab7" stroke-width="0.75"/>
+                    <circle cx="0" cy="0" r="2.5" fill="#d3a84a"/>
+                  </g>
+                  <g transform="translate(29 24) scale(0.72)">
+                    <circle cx="0" cy="-5" r="4" fill="#fbf9f3" stroke="#d5cab7" stroke-width="0.75"/>
+                    <circle cx="5" cy="0" r="4" fill="#fbf9f3" stroke="#d5cab7" stroke-width="0.75"/>
+                    <circle cx="0" cy="5" r="4" fill="#fbf9f3" stroke="#d5cab7" stroke-width="0.75"/>
+                    <circle cx="-5" cy="0" r="4" fill="#fbf9f3" stroke="#d5cab7" stroke-width="0.75"/>
+                    <circle cx="0" cy="0" r="2.4" fill="#d3a84a"/>
+                  </g>
+                  <path d="M58 39 C64 31, 70 28, 76 26 C70 33, 64 37, 58 41 Z" fill="#8b9c81" opacity="0.9"/>
+                  <path d="M40 62 C47 56, 54 55, 61 55 C54 59, 48 61, 41 64 Z" fill="#8b9c81" opacity="0.86"/>
+                </svg>
+
+                <!-- Tappable Antique Gold Wax Seal (intact SVG + split halves on crack) -->
+                <button type="button" class="wax-seal-btn" id="waxSealBtn" aria-label="Tap to break the gold wax seal">
+                  <!-- Seamless intact seal -->
+                  <svg class="seal-intact" viewBox="0 0 82 82" aria-hidden="true">
+                    <path d="M41 6 C50 5 57 9 63 14 C69 19 75 26 75 36 C76 46 72 56 66 63 C59 71 50 76 40 75 C30 75 19 71 13 62 C7 54 6 44 8 34 C9 24 16 16 23 12 C29 8 34 6 41 6 Z" fill="#b98a2b" stroke="#855f16" stroke-width="1.8"/>
+                    <circle cx="41" cy="41" r="24" fill="#d0a443" stroke="#8e6718" stroke-width="1.6"/>
+                    <circle cx="41" cy="41" r="20" fill="none" stroke="#e8c87a" stroke-width="1" opacity="0.72"/>
+                    <path d="M41 51 C41 51 30 43 30 36.5 C30 32.5 33 30 36.5 30 C39 30 40.3 31.5 41 33.2 C41.7 31.5 43 30 45.5 30 C49 30 52 32.5 52 36.5 C52 43 41 51 41 51 Z" fill="#9a701e" stroke="#e8c87a" stroke-width="0.9"/>
+                  </svg>
+                  <!-- Left half -->
+                  <svg class="seal-half seal-left" viewBox="0 0 82 82" aria-hidden="true">
+                    <defs>
+                      <clipPath id="clipSealLeft">
+                        <path d="M0 0 L43 0 L38 19 L44 38 L37 58 L42 82 L0 82 Z"/>
+                      </clipPath>
+                    </defs>
+                    <g clip-path="url(#clipSealLeft)">
+                      <path d="M41 6 C50 5 57 9 63 14 C69 19 75 26 75 36 C76 46 72 56 66 63 C59 71 50 76 40 75 C30 75 19 71 13 62 C7 54 6 44 8 34 C9 24 16 16 23 12 C29 8 34 6 41 6 Z" fill="#b98a2b" stroke="#855f16" stroke-width="1.8"/>
+                      <circle cx="41" cy="41" r="24" fill="#d0a443" stroke="#8e6718" stroke-width="1.6"/>
+                      <circle cx="41" cy="41" r="20" fill="none" stroke="#e8c87a" stroke-width="1" opacity="0.72"/>
+                      <path d="M41 51 C41 51 30 43 30 36.5 C30 32.5 33 30 36.5 30 C39 30 40.3 31.5 41 33.2 C41.7 31.5 43 30 45.5 30 C49 30 52 32.5 52 36.5 C52 43 41 51 41 51 Z" fill="#9a701e" stroke="#e8c87a" stroke-width="0.9"/>
+                    </g>
+                  </svg>
+                  <!-- Right half -->
+                  <svg class="seal-half seal-right" viewBox="0 0 82 82" aria-hidden="true">
+                    <defs>
+                      <clipPath id="clipSealRight">
+                        <path d="M43 0 L82 0 L82 82 L42 82 L37 58 L44 38 L38 19 Z"/>
+                      </clipPath>
+                    </defs>
+                    <g clip-path="url(#clipSealRight)">
+                      <path d="M41 6 C50 5 57 9 63 14 C69 19 75 26 75 36 C76 46 72 56 66 63 C59 71 50 76 40 75 C30 75 19 71 13 62 C7 54 6 44 8 34 C9 24 16 16 23 12 C29 8 34 6 41 6 Z" fill="#b98a2b" stroke="#855f16" stroke-width="1.8"/>
+                      <circle cx="41" cy="41" r="24" fill="#d0a443" stroke="#8e6718" stroke-width="1.6"/>
+                      <circle cx="41" cy="41" r="20" fill="none" stroke="#e8c87a" stroke-width="1" opacity="0.72"/>
+                      <path d="M41 51 C41 51 30 43 30 36.5 C30 32.5 33 30 36.5 30 C39 30 40.3 31.5 41 33.2 C41.7 31.5 43 30 45.5 30 C49 30 52 32.5 52 36.5 C52 43 41 51 41 51 Z" fill="#9a701e" stroke="#e8c87a" stroke-width="0.9"/>
+                    </g>
+                  </svg>
+                  <!-- Crack line shown for a split second -->
+                  <svg class="seal-crack-line" viewBox="0 0 82 82" aria-hidden="true">
+                    <path d="M43 6 L38 19 L44 38 L37 58 L42 76" fill="none" stroke="#4c3109" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <p class="env-hint" id="envHint">Gold seal pe tap karo</p>
+            <button type="button" class="btn-primary env-skip-btn" id="envContinueBtn" data-go="3">Aage dekho</button>
+          </div>
+        </section>
+
+        <!-- =========================
+             SCREEN 3: NEW YEAR MESSAGE
+             ========================= -->
+        <section class="screen" id="screen-3" data-step="3" aria-label="New Year message">
+          <div class="ny-wrap">
+            <h2 class="ny-title">Happy New Year 2027, my cute love ❤️</h2>
+
+            <svg class="vine-divider" viewBox="0 0 220 28" aria-hidden="true">
+              <path d="M14 14 C56 4, 164 24, 206 14" stroke="#7d9176" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <ellipse cx="78" cy="10" rx="7" ry="3.5" transform="rotate(-24 78 10)" fill="#8ea187"/>
+              <ellipse cx="142" cy="18" rx="7" ry="3.5" transform="rotate(20 142 18)" fill="#8ea187"/>
+              <circle cx="110" cy="14" r="6" fill="#6b96b8"/>
+              <circle cx="110" cy="14" r="2.8" fill="#c7dced"/>
+              <circle cx="48" cy="12" r="3" fill="#fcfbf7" stroke="#c8bda9" stroke-width="1"/>
+              <circle cx="172" cy="16" r="3" fill="#fcfbf7" stroke="#c8bda9" stroke-width="1"/>
+            </svg>
+
+            <div class="countdown-card" id="countdownCard">
+              <span class="washi-tape tape-blue" aria-hidden="true"></span>
+              <div id="countdownLive">
+                <div class="countdown-grid" id="countdownGrid">
+                  <div class="cd-box" id="cdDaysBox" style="display:none">
+                    <span class="cd-num" id="cdDays">00</span>
+                    <span class="cd-lbl">Din</span>
+                  </div>
+                  <span class="cd-sep" id="cdDaysSep" style="display:none">:</span>
+                  <div class="cd-box">
+                    <span class="cd-num" id="cdHours">00</span>
+                    <span class="cd-lbl">Ghante</span>
+                  </div>
+                  <span class="cd-sep">:</span>
+                  <div class="cd-box">
+                    <span class="cd-num" id="cdMins">00</span>
+                    <span class="cd-lbl">Min</span>
+                  </div>
+                  <span class="cd-sep">:</span>
+                  <div class="cd-box">
+                    <span class="cd-num" id="cdSecs">00</span>
+                    <span class="cd-lbl">Sec</span>
+                  </div>
+                </div>
+                <p class="cd-note">1 Jan 2027, raat 12 baje</p>
+              </div>
+              <p class="cd-zero-msg" id="countdownZero" style="display:none">2027 aa gaya! Happy New Year Arushi ❤️</p>
+            </div>
+
+            <div>
+              <button type="button" class="btn-primary btn-warm" data-go="4">Mera letter padho</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================
+             SCREEN 4: THE LETTER
+             ========================= -->
+        <section class="screen" id="screen-4" data-step="4" aria-label="Love letter">
+          <div class="letter-screen-wrap">
+            <div class="letter-top-actions">
+              <button type="button" class="link-btn" id="showAllTopBtn">Poora dikhao</button>
+            </div>
+
+            <article class="letter-paper" id="letterPaper">
+              <span class="washi-tape tape-linen" aria-hidden="true"></span>
+
+              <p class="letter-p letter-salutation is-shown" data-p="0">My Dearest Arushi,</p>
+
+              <p class="letter-p is-shown" data-p="1">Wishing you a Happiest New Year Honey (My Arushi)&nbsp;<span style="white-space:nowrap">❤️👀</span></p>
+
+              <p class="letter-p is-hidden" data-p="2">Calendar badal gaya hai par meri favourite insaan to wahi hai na 😂👀 (tum). 2026 me hamare saath bahut kuch hua, par hum is saal ki saari buraai yahin chhod dete hain aur new year se acche se rahenge.</p>
+
+              <p class="letter-p is-hidden" data-p="3">Thank you for this beautiful year and lots of beautiful memories of us ❤️ Same joy and happiness, jaise pehle&nbsp;thi&nbsp;👀</p>
+
+              <p class="letter-p is-hidden" data-p="4">2027 ke liye mera plan simple hai: sabse pehle aapse milenge.. Phir aap apni art se naam aur paisa kamaogi, aur main apne business, AcadMantra se dher saara paisa kamaunga — taaki aapke dher saare art items aa sakein, aur mehenge bags, makeup, shoes, sandals, kapde, iPhone, jo bhi aapko chahiye wo sab dila paun 👀</p>
+
+              <p class="letter-p is-hidden" data-p="5">Aur dono milke ameer bhi banenge aur apna bestest version bhi denge 😘🫶🏼 Jo jo tumne chaha hai wo sab tumhare liye laana hai — ek ek cheez jo bhi humne discuss kiya hai hamare liye wo sab 👀</p>
+
+              <p class="letter-p is-hidden" data-p="6">Haan, ik maine bahut galtiyan ki hain.. and I'm truly sorry honey. Sorry Arushi for entire 2026 — maine tumhe bahut hurt kiya, milne bhi nahi aa paya. Par is baar sirf sorry nahi bolunga, karke dikhaunga. Wo galtiyan repeat nahi hongi, mujhse promise, aur is saal tumhe mujh par proud feel karana hai.</p>
+
+              <p class="letter-p is-hidden" data-p="7">Future ka to mujhe nahi pata, par mera aaj tum ho, aur is aaj me hum khul ke jiyenge, bina kisi condition ke pyaar karenge, aur wo sab karenge jo karna tha 👀 New year pe hum sab kuch new karenge, dher saara pyaar karenge.</p>
+
+              <p class="letter-p is-hidden" data-p="8">Tum apna greatest version banogi, ik it.. aur tumhara artwork aur website dono bestest jayenge. I am so proud of you, my artist ❤️</p>
+
+              <p class="letter-p is-hidden" data-p="9">And lastly, happy new year again meri cute si love ❤️<br>I love you 👀❤️<br>Muahh 😘🫶🏼</p>
+
+              <div class="letter-sign-block" id="letterSignBlock">
+                <p class="letter-p is-hidden" data-p="10">With all my love,<br><strong>Tumhara Kishan</strong></p>
+
+                <!-- Small fountain pen SVG near signature -->
+                <svg class="fountain-pen" id="fountainPen" viewBox="0 0 150 56" aria-hidden="true" style="opacity:0;transition:opacity 0.55s ease;">
+                  <!-- Tiny ink dot -->
+                  <circle cx="10" cy="40" r="2.6" fill="#3b2a1e" opacity="0.72"/>
+                  <!-- Nib -->
+                  <path d="M13 39 L38 25 L45 34 L16 42 Z" fill="#d9b25a" stroke="#6d4e15" stroke-width="1.3" stroke-linejoin="round"/>
+                  <path d="M14 40 L31 32" stroke="#53380e" stroke-width="1.1"/>
+                  <circle cx="32" cy="31.5" r="1.8" fill="#53380e"/>
+                  <!-- Grip -->
+                  <path d="M38 25 L54 18 L59 29 L45 34 Z" fill="#3b2a1e"/>
+                  <!-- Gold collar ring -->
+                  <path d="M53 18 L59 15.5 L64 27 L58 29.5 Z" fill="#c79838" stroke="#7d5912" stroke-width="1"/>
+                  <!-- Barrel -->
+                  <path d="M59 15.5 L128 6 C135 5.2 139 10 137 15 C135.5 18 132 19 128 19.5 L64 27 Z" fill="#5c3a24" stroke="#362013" stroke-width="1.2"/>
+                  <!-- Subtle barrel highlight -->
+                  <path d="M64 18 L126 10.5" stroke="#8e6243" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+                  <!-- End gold cap band -->
+                  <path d="M122 6.8 L127 6.2 L128.5 19.4 L123.5 20 Z" fill="#c79838"/>
+                </svg>
+              </div>
+            </article>
+
+            <div class="letter-controls">
+              <button type="button" class="btn-primary" id="nextParaBtn">Agla paragraph ↓</button>
+              <button type="button" class="btn-primary btn-warm" id="letterDoneBtn" data-go="5" style="display:none">Aage kuch khaas hai</button>
+              <p class="letter-progress-txt" id="letterProgress">1 / 10</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================
+             SCREEN 5: MY BEAUTIFUL DARLING
+             ========================= -->
+        <section class="screen" id="screen-5" data-step="5" aria-label="My Beautiful Darling">
+          <div class="polaroids-wrap">
+            <h2 class="section-title">My Beautiful Darling</h2>
+            <svg class="underline-svg" viewBox="0 0 200 14" aria-hidden="true">
+              <path d="M10 8 C66 13, 134 2, 192 8" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/>
+            </svg>
+
+            <div class="polaroid-list">
+              <!-- Card 1 -->
+              <figure class="polaroid">
+                <span class="washi-tape tape-rose" aria-hidden="true"></span>
+                <div class="polaroid-frame">
+                  <svg class="polaroid-doodle" viewBox="0 0 220 165" aria-hidden="true">
+                    <rect x="0" y="0" width="220" height="165" fill="#f7efe3"/>
+                    <rect x="88" y="34" width="44" height="58" rx="6" fill="#d0a443" stroke="#3b2a1e" stroke-width="2.2"/>
+                    <rect x="78" y="92" width="64" height="16" rx="3" fill="#8d623e" stroke="#3b2a1e" stroke-width="2"/>
+                    <path d="M72 108 L148 108 L148 124 L72 124 Z" fill="#6b4528" stroke="#3b2a1e" stroke-width="2"/>
+                  </svg>
+                  <img class="polaroid-photo pos-1" src="public/1.jpg" loading="lazy" decoding="async" alt="School achievement award for 12th record">
+                </div>
+                <figcaption class="polaroid-caption">School ki shaan — pichle 2 saal se 12th % ka record koi nahi tod paya</figcaption>
+              </figure>
+
+              <!-- Card 2 -->
+              <figure class="polaroid">
+                <span class="washi-tape tape-blue" aria-hidden="true"></span>
+                <div class="polaroid-frame">
+                  <svg class="polaroid-doodle" viewBox="0 0 220 165" aria-hidden="true">
+                    <rect x="0" y="0" width="220" height="165" fill="#f3f0e8"/>
+                    <rect x="64" y="82" width="92" height="52" rx="6" fill="#f5e2cb" stroke="#3b2a1e" stroke-width="2.2"/>
+                    <path d="M110 82 L110 56" stroke="#c26e66" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="110" cy="48" r="6" fill="#e2bd69"/>
+                  </svg>
+                  <img class="polaroid-photo pos-2" src="public/2.jpg" loading="lazy" decoding="async" alt="Arushi birthday celebration">
+                </div>
+                <figcaption class="polaroid-caption">Birthday girl aur uski sabse pyaari smile ❤️</figcaption>
+              </figure>
+
+              <!-- Card 3 -->
+              <figure class="polaroid">
+                <span class="washi-tape tape-gold" aria-hidden="true"></span>
+                <div class="polaroid-frame">
+                  <svg class="polaroid-doodle" viewBox="0 0 220 165" aria-hidden="true">
+                    <rect x="0" y="0" width="220" height="165" fill="#f7efe3"/>
+                    <path d="M110 138 L110 72" stroke="#6c8067" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="110" cy="56" r="20" fill="#c26e66" stroke="#3b2a1e" stroke-width="2"/>
+                  </svg>
+                  <img class="polaroid-photo pos-3" src="public/3.jpg" loading="lazy" decoding="async" alt="Arushi holding a red rose">
+                </div>
+                <figcaption class="polaroid-caption">Phool ke paas phool — kitni khoobsurat lag rahi ho 👀</figcaption>
+              </figure>
+
+              <!-- Card 4 -->
+              <figure class="polaroid">
+                <span class="washi-tape tape-sage" aria-hidden="true"></span>
+                <div class="polaroid-frame">
+                  <svg class="polaroid-doodle" viewBox="0 0 220 165" aria-hidden="true">
+                    <rect x="0" y="0" width="220" height="165" fill="#f7f2e8"/>
+                    <path d="M110 110 C110 110 76 88 76 66 C76 54 86 46 96 46 C103 46 108 50 110 56 C112 50 117 46 124 46 C134 46 144 54 144 66 C144 88 110 110 110 110 Z" fill="#b86a62" stroke="#3b2a1e" stroke-width="2"/>
+                  </svg>
+                  <img class="polaroid-photo pos-4" src="public/4.jpg" loading="lazy" decoding="async" alt="Arushi smiling under warm lights">
+                </div>
+                <figcaption class="polaroid-caption">Ye aankhein aur ye muskaan… bas dekhta hi reh jaun ❤️</figcaption>
+              </figure>
+
+              <!-- Card 5 -->
+              <figure class="polaroid">
+                <span class="washi-tape tape-linen" aria-hidden="true"></span>
+                <div class="polaroid-frame">
+                  <svg class="polaroid-doodle" viewBox="0 0 220 165" aria-hidden="true">
+                    <rect x="0" y="0" width="220" height="165" fill="#f2f5f7"/>
+                    <rect x="64" y="28" width="92" height="74" rx="3" fill="#fffdf8" stroke="#3b2a1e" stroke-width="2.4"/>
+                    <path d="M74 92 L110 48 L146 92 Z" fill="#d989a7"/>
+                  </svg>
+                  <img class="polaroid-photo pos-5" src="public/5.jpg" loading="lazy" decoding="async" alt="Arushi with her mountain painting">
+                </div>
+                <figcaption class="polaroid-caption">Meri artist aur uska magic — mujhe tum par proud hai</figcaption>
+              </figure>
+            </div>
+
+            <button type="button" class="btn-primary" data-go="6">Tumhare liye ek gift</button>
+          </div>
+        </section>
+
+        <!-- =========================
+             SCREEN 6: A GIFT FROM ME
+             ========================= -->
+        <section class="screen" id="screen-6" data-step="6" aria-label="Blue rose and lily bouquet">
+          <div class="bouquet-wrap">
+            <h2 class="section-title">Tumhare liye kuch phool</h2>
+            <svg class="underline-svg" viewBox="0 0 200 14" aria-hidden="true">
+              <path d="M8 9 C58 2, 134 12, 192 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/>
+            </svg>
+            <p class="bouquet-hint">Har phool pe tap karo</p>
+
+            <div class="bouquet-stage">
+              <svg viewBox="0 0 320 336" aria-label="Blue rose and lily bouquet" role="img">
+                <!-- Kraft paper back wrap -->
+                <path d="M46 118 C82 96, 136 86, 160 88 C184 86, 238 96, 274 118 L226 248 L94 248 Z" fill="#d9c3a3" stroke="#8c714f" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M62 126 C92 106, 136 99, 160 100 C184 99, 228 106, 258 126 L218 242 L102 242 Z" fill="#e9dac3"/>
+
+                <!-- Sage leaves & foliage -->
+                <g stroke="#4f614a" stroke-width="1.4" stroke-linejoin="round">
+                  <path d="M108 170 C74 146, 56 122, 52 100 C74 108, 96 126, 114 156 Z" fill="#7c9375"/>
+                  <path d="M212 170 C246 146, 264 122, 268 100 C246 108, 224 126, 206 156 Z" fill="#6c8067"/>
+                  <path d="M160 144 C144 96, 148 54, 160 28 C172 54, 176 96, 160 144 Z" fill="#8ea187"/>
+                  <path d="M132 162 C98 118, 86 80, 92 52 C110 74, 128 108, 142 152 Z" fill="#6c8067"/>
+                  <path d="M188 162 C222 118, 234 80, 228 52 C210 74, 192 108, 178 152 Z" fill="#859b7e"/>
+                  <path d="M88 190 C60 176, 44 162, 38 148 C58 150, 78 162, 96 180 Z" fill="#97ab90"/>
+                  <path d="M232 190 C260 176, 276 162, 282 148 C262 150, 242 162, 224 180 Z" fill="#7c9375"/>
+                </g>
+
+                <!-- Stems -->
+                <path d="M114 118 L152 248" stroke="#5d7257" stroke-width="5" stroke-linecap="round"/>
+                <path d="M206 106 L168 248" stroke="#5d7257" stroke-width="5" stroke-linecap="round"/>
+                <path d="M98 176 L154 252" stroke="#5d7257" stroke-width="5" stroke-linecap="round"/>
+                <path d="M208 184 L166 252" stroke="#5d7257" stroke-width="5" stroke-linecap="round"/>
+
+                <!-- Small baby's breath clusters (tiny white circles, not stars) -->
+                <g fill="#fcfbf7" stroke="#d5cab6" stroke-width="0.9">
+                  <circle cx="152" cy="70" r="4.5"/><circle cx="163" cy="64" r="4"/><circle cx="169" cy="75" r="4.2"/>
+                  <circle cx="68" cy="144" r="4"/><circle cx="77" cy="136" r="3.6"/>
+                  <circle cx="250" cy="144" r="4"/><circle cx="241" cy="136" r="3.6"/>
+                </g>
+
+                <!-- FLOWER 1: Blue Rose (upper left) -->
+                <g class="bloom-flower b1" role="button" tabindex="0" data-note-idx="0" aria-label="Blue rose 1: open note">
+                  <circle class="flower-focus-ring" cx="112" cy="108" r="42"/>
+                  <g transform="translate(112 108)">
+                    <!-- Outer scalloped rose petals -->
+                    <ellipse cx="0" cy="-16" rx="18" ry="15" fill="#4f7696" stroke="#36536b" stroke-width="1.3"/>
+                    <ellipse cx="16" cy="-5" rx="16" ry="18" transform="rotate(68 16 -5)" fill="#5881a3" stroke="#36536b" stroke-width="1.3"/>
+                    <ellipse cx="11" cy="15" rx="17" ry="15" transform="rotate(140 11 15)" fill="#4c7291" stroke="#36536b" stroke-width="1.3"/>
+                    <ellipse cx="-11" cy="15" rx="17" ry="15" transform="rotate(-140 -11 15)" fill="#547c9e" stroke="#36536b" stroke-width="1.3"/>
+                    <ellipse cx="-16" cy="-5" rx="16" ry="18" transform="rotate(-68 -16 -5)" fill="#4b708f" stroke="#36536b" stroke-width="1.3"/>
+                    <!-- Mid overlapping petals -->
+                    <path d="M-20 -6 C-20 -21, 0 -25, 11 -16 C18 -10, 14 2, 2 3 C-10 4, -20 2, -20 -6 Z" fill="#739dbf" stroke="#3d5f7a" stroke-width="1.2"/>
+                    <path d="M20 -4 C22 10, 10 21, -6 19 C-16 17, -18 5, -9 -1 C1 -7, 18 -12, 20 -4 Z" fill="#82a9c9" stroke="#3d5f7a" stroke-width="1.2"/>
+                    <path d="M-15 8 C-19 -6, -4 -19, 10 -12 C18 -8, 17 8, 5 13 C-6 17, -13 15, -15 8 Z" fill="#9bc0db" stroke="#4f7696" stroke-width="1.2"/>
+                    <!-- Inner bud & delicate rose swirl -->
+                    <path d="M-9 2 C-12 -8, 2 -14, 10 -6 C16 0, 10 10, 0 10 C-7 10, -10 5, -6 0 C-2 -4, 4 -3, 4 2" fill="#c7dced" stroke="#466c8c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M-2 2 C-1 -1, 3 -1, 2 2" fill="none" stroke="#36536b" stroke-width="1.5" stroke-linecap="round"/>
+                  </g>
+                  <!-- Generous invisible tap hit area -->
+                  <circle cx="112" cy="108" r="40" fill="transparent"/>
+                </g>
+
+                <!-- FLOWER 2: White Lily (upper right) -->
+                <g class="bloom-flower b2" role="button" tabindex="0" data-note-idx="1" aria-label="White lily 1: open note">
+                  <circle class="flower-focus-ring" cx="206" cy="104" r="42"/>
+                  <g transform="translate(206 104) rotate(12)">
+                    <!-- 6 graceful lily petals -->
+                    <path d="M0 0 C-10 -18, -10 -34, 0 -42 C10 -34, 10 -18, 0 0 Z" fill="#fcfbf7" stroke="#c8bea9" stroke-width="1.4"/>
+                    <path d="M0 0 C16 -12, 30 -16, 40 -10 C32 2, 18 8, 0 0 Z" fill="#f7f3ea" stroke="#c8bea9" stroke-width="1.4"/>
+                    <path d="M0 0 C18 8, 26 22, 24 34 C10 30, 0 18, 0 0 Z" fill="#fcfbf7" stroke="#c8bea9" stroke-width="1.4"/>
+                    <path d="M0 0 C-10 18, -24 28, -32 30 C-30 16, -18 4, 0 0 Z" fill="#f5efe3" stroke="#c8bea9" stroke-width="1.4"/>
+                    <path d="M0 0 C-18 -2, -32 -12, -36 -24 C-22 -24, -8 -16, 0 0 Z" fill="#fcfbf7" stroke="#c8bea9" stroke-width="1.4"/>
+                    <path d="M0 0 C4 18, 12 32, 8 40 C-4 32, -8 18, 0 0 Z" fill="#fbf9f3" stroke="#c8bea9" stroke-width="1.3"/>
+                    <!-- Soft green lily throat -->
+                    <circle cx="0" cy="0" r="8" fill="#dbe3c9" opacity="0.85"/>
+                    <!-- Stamens -->
+                    <path d="M0 0 L-8 -16 M0 0 L10 -13 M0 0 L12 8 M0 0 L-10 11" stroke="#a68a4c" stroke-width="1.4" stroke-linecap="round"/>
+                    <circle cx="-8.5" cy="-17" r="2.2" fill="#c78a32"/>
+                    <circle cx="10.5" cy="-13.5" r="2.2" fill="#c78a32"/>
+                    <circle cx="12.5" cy="8.5" r="2.2" fill="#c78a32"/>
+                    <circle cx="-10.5" cy="11.5" r="2.2" fill="#c78a32"/>
+                  </g>
+                  <circle cx="206" cy="104" r="40" fill="transparent"/>
+                </g>
+
+                <!-- FLOWER 3: White Lily (middle left) -->
+                <g class="bloom-flower b3" role="button" tabindex="0" data-note-idx="2" aria-label="White lily 2: open note">
+                  <circle class="flower-focus-ring" cx="106" cy="176" r="40"/>
+                  <g transform="translate(106 176) rotate(-26)">
+                    <path d="M0 0 C-9 -16, -9 -30, 0 -37 C9 -30, 9 -16, 0 0 Z" fill="#fcfbf7" stroke="#c8bea9" stroke-width="1.4"/>
+                    <path d="M0 0 C15 -10, 28 -14, 36 -8 C28 3, 16 7, 0 0 Z" fill="#f7f3ea" stroke="#c8bea9" stroke-width="1.4"/>
+                    <path d="M0 0 C16 8, 23 20, 20 30 C8 26, -1 15, 0 0 Z" fill="#fcfbf7" stroke="#c8bea9" stroke-width="1.4"/>
+                    <path d="M0 0 C-10 15, -22 24, -29 25 C-27 12, -16 3, 0 0 Z" fill="#f4eee1" stroke="#c8bea9" stroke-width="1.4"/>
+                    <path d="M0 0 C-16 -2, -28 -10, -32 -21 C-19 -21, -7 -13, 0 0 Z" fill="#fcfbf7" stroke="#c8bea9" stroke-width="1.4"/>
+                    <circle cx="0" cy="0" r="7" fill="#dbe3c9" opacity="0.88"/>
+                    <path d="M0 0 L-7 -14 M0 0 L9 -10 M0 0 L9 10" stroke="#a68a4c" stroke-width="1.4" stroke-linecap="round"/>
+                    <circle cx="-7.5" cy="-15" r="2.1" fill="#c78a32"/>
+                    <circle cx="9.5" cy="-10.5" r="2.1" fill="#c78a32"/>
+                    <circle cx="9.5" cy="10.5" r="2.1" fill="#c78a32"/>
+                  </g>
+                  <circle cx="106" cy="176" r="39" fill="transparent"/>
+                </g>
+
+                <!-- FLOWER 4: Blue Rose (middle right) -->
+                <g class="bloom-flower b4" role="button" tabindex="0" data-note-idx="3" aria-label="Blue rose 2: open note">
+                  <circle class="flower-focus-ring" cx="204" cy="178" r="42"/>
+                  <g transform="translate(204 178) rotate(22) scale(0.94)">
+                    <ellipse cx="0" cy="-16" rx="18" ry="15" fill="#466c8c" stroke="#304b61" stroke-width="1.3"/>
+                    <ellipse cx="16" cy="-5" rx="16" ry="18" transform="rotate(68 16 -5)" fill="#527b9e" stroke="#304b61" stroke-width="1.3"/>
+                    <ellipse cx="11" cy="15" rx="17" ry="15" transform="rotate(140 11 15)" fill="#436887" stroke="#304b61" stroke-width="1.3"/>
+                    <ellipse cx="-11" cy="15" rx="17" ry="15" transform="rotate(-140 -11 15)" fill="#4f7696" stroke="#304b61" stroke-width="1.3"/>
+                    <ellipse cx="-16" cy="-5" rx="16" ry="18" transform="rotate(-68 -16 -5)" fill="#456987" stroke="#304b61" stroke-width="1.3"/>
+                    <path d="M-20 -6 C-20 -21, 0 -25, 11 -16 C18 -10, 14 2, 2 3 C-10 4, -20 2, -20 -6 Z" fill="#6f98b8" stroke="#3a5a75" stroke-width="1.2"/>
+                    <path d="M20 -4 C22 10, 10 21, -6 19 C-16 17, -18 5, -9 -1 C1 -7, 18 -12, 20 -4 Z" fill="#82a9c9" stroke="#3a5a75" stroke-width="1.2"/>
+                    <path d="M-15 8 C-19 -6, -4 -19, 10 -12 C18 -8, 17 8, 5 13 C-6 17, -13 15, -15 8 Z" fill="#9fc0d9" stroke="#466c8c" stroke-width="1.2"/>
+                    <path d="M-9 2 C-12 -8, 2 -14, 10 -6 C16 0, 10 10, 0 10 C-7 10, -10 5, -6 0 C-2 -4, 4 -3, 4 2" fill="#cde0ee" stroke="#466c8c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M-2 2 C-1 -1, 3 -1, 2 2" fill="none" stroke="#304b61" stroke-width="1.5" stroke-linecap="round"/>
+                  </g>
+                  <circle cx="204" cy="178" r="40" fill="transparent"/>
+                </g>
+
+                <!-- Front folded linen/kraft paper wrap -->
+                <path d="M62 198 L160 226 L124 316 L96 316 Z" fill="#f3e9d6" stroke="#b9a487" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M258 198 L160 226 L196 316 L224 316 Z" fill="#ede0c8" stroke="#b9a487" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M88 214 L160 236 L232 214 L204 322 L116 322 Z" fill="#dfc8a7" stroke="#9e815c" stroke-width="2" stroke-linejoin="round"/>
+                <!-- Subtle paper crease lines -->
+                <path d="M160 236 L160 318" stroke="rgba(125, 92, 54, 0.25)" stroke-width="1.5"/>
+
+                <!-- Antique gold ribbon bow -->
+                <g transform="translate(160 258)">
+                  <!-- Ribbon tails -->
+                  <path d="M-4 6 C-16 24, -22 44, -28 58 L-16 52 L-10 62 C-6 46, -2 24, 0 8 Z" fill="#b98a2b" stroke="#7d5912" stroke-width="1.4" stroke-linejoin="round"/>
+                  <path d="M4 6 C16 24, 24 44, 30 58 L18 52 L11 62 C7 46, 2 24, 0 8 Z" fill="#c79838" stroke="#7d5912" stroke-width="1.4" stroke-linejoin="round"/>
+                  <!-- Horizontal wrap band -->
+                  <rect x="-42" y="-8" width="84" height="14" rx="4" fill="#c79838" stroke="#7d5912" stroke-width="1.6"/>
+                  <!-- Bow loops -->
+                  <path d="M-4 0 C-26 -24, -42 -12, -36 6 C-30 18, -14 14, -4 3 Z" fill="#d9b25a" stroke="#7d5912" stroke-width="1.6" stroke-linejoin="round"/>
+                  <path d="M4 0 C26 -24, 42 -12, 36 6 C30 18, 14 14, 4 3 Z" fill="#d9b25a" stroke="#7d5912" stroke-width="1.6" stroke-linejoin="round"/>
+                  <!-- Knot -->
+                  <rect x="-10" y="-10" width="20" height="20" rx="6" fill="#b98a2b" stroke="#7d5912" stroke-width="1.6"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="flower-note-card" aria-live="polite">
+              <span class="note-tag-hole" aria-hidden="true"></span>
+              <p class="flower-note-text is-placeholder" id="flowerNoteText">Kisi bhi phool pe tap karke note dekho</p>
+            </div>
+
+            <div class="flower-dots" id="flowerDots" aria-hidden="true">
+              <span class="flower-dot"></span>
+              <span class="flower-dot"></span>
+              <span class="flower-dot"></span>
+              <span class="flower-dot"></span>
+            </div>
+
+            <button type="button" class="btn-primary" data-go="7">Ek aakhiri baat</button>
+          </div>
+        </section>
+
+        <!-- =========================
+             SCREEN 7: ENDING
+             ========================= -->
+        <section class="screen" id="screen-7" data-step="7" aria-label="Ending">
+          <div class="ending-wrap" id="endingWrap">
+            <h2 class="ending-title">Mere saath 2027 me chalogi?</h2>
+            <svg class="underline-svg" viewBox="0 0 200 14" aria-hidden="true">
+              <path d="M10 8 C60 13, 140 2, 192 8" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/>
+            </svg>
+
+            <div class="happy-kitten-box">
+              <svg class="happy-kitten-svg" viewBox="0 0 240 206" aria-label="Cute kitten" role="img">
+                <!-- Floating ink hearts (shown after Yes) -->
+                <g class="cat-float-heart h1">
+                  <path d="M62 56 C62 56 50 47 50 39.5 C50 35.5 53 33 56.5 33 C59 33 60.8 34.6 62 36.6 C63.2 34.6 65 33 67.5 33 C71 33 74 35.5 74 39.5 C74 47 62 56 62 56 Z" fill="#b86a62"/>
+                </g>
+                <g class="cat-float-heart h2">
+                  <path d="M186 50 C186 50 176 42.5 176 36 C176 32.5 178.6 30.5 181.5 30.5 C183.6 30.5 185 31.8 186 33.4 C187 31.8 188.4 30.5 190.5 30.5 C193.4 30.5 196 32.5 196 36 C196 42.5 186 50 186 50 Z" fill="#6b96b8"/>
+                </g>
+
+                <!-- Wagging tail -->
+                <path class="cat-tail" d="M168 164 C198 158, 208 134, 198 118" fill="none" stroke="#3b2a1e" stroke-width="11" stroke-linecap="round"/>
+                <path class="cat-tail" d="M168 164 C198 158, 208 134, 198 118" fill="none" stroke="#fbf3e6" stroke-width="6.5" stroke-linecap="round"/>
+
+                <!-- Body -->
+                <ellipse cx="120" cy="152" rx="48" ry="38" fill="#fbf3e6" stroke="#3b2a1e" stroke-width="2.8"/>
+
+                <!-- Ears -->
+                <path d="M78 72 L70 30 C70 26 76 24 80 27 L106 50 Z" fill="#fbf3e6" stroke="#3b2a1e" stroke-width="2.8" stroke-linejoin="round"/>
+                <path d="M82 62 L78 37 L98 54 Z" fill="#e6b7ae" opacity="0.72"/>
+                <path d="M162 72 L170 30 C170 26 164 24 160 27 L134 50 Z" fill="#fbf3e6" stroke="#3b2a1e" stroke-width="2.8" stroke-linejoin="round"/>
+                <path d="M158 62 L162 37 L142 54 Z" fill="#e6b7ae" opacity="0.72"/>
+
+                <!-- Head -->
+                <ellipse cx="120" cy="90" rx="54" ry="45" fill="#fbf3e6" stroke="#3b2a1e" stroke-width="2.8"/>
+
+                <!-- Tabby stripes -->
+                <path d="M111 49 L111 60" stroke="#c89e74" stroke-width="3.2" stroke-linecap="round" opacity="0.72"/>
+                <path d="M120 47 L120 62" stroke="#c89e74" stroke-width="3.4" stroke-linecap="round" opacity="0.72"/>
+                <path d="M129 49 L129 60" stroke="#c89e74" stroke-width="3.2" stroke-linecap="round" opacity="0.72"/>
+
+                <!-- Rosy cheeks -->
+                <ellipse cx="83" cy="98" rx="10" ry="6" fill="#e6a99e" opacity="0.62"/>
+                <ellipse cx="157" cy="98" rx="10" ry="6" fill="#e6a99e" opacity="0.62"/>
+
+                <!-- Normal hopeful eyes -->
+                <g class="cat-normal-eyes">
+                  <ellipse cx="97" cy="87" rx="7" ry="8" fill="#3b2a1e"/>
+                  <circle cx="94.8" cy="84" r="2.4" fill="#fffdf8"/>
+                  <ellipse cx="143" cy="87" rx="7" ry="8" fill="#3b2a1e"/>
+                  <circle cx="140.8" cy="84" r="2.4" fill="#fffdf8"/>
+                </g>
+
+                <!-- Happy smiling ^ ^ eyes -->
+                <g class="cat-happy-eyes">
+                  <path d="M87 90 Q97 78 107 90" fill="none" stroke="#3b2a1e" stroke-width="3.4" stroke-linecap="round"/>
+                  <path d="M133 90 Q143 78 153 90" fill="none" stroke="#3b2a1e" stroke-width="3.4" stroke-linecap="round"/>
+                </g>
+
+                <!-- Nose & smile -->
+                <path d="M116 97 C118 95 122 95 124 97 C124 99 121 101 120 101 C119 101 116 99 116 97 Z" fill="#c9857d"/>
+                <path d="M112 104 C115 108 119 107 120 102 C121 107 125 108 128 104" stroke="#3b2a1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+                <!-- Whiskers -->
+                <path d="M68 94 L50 90 M67 100 L49 101" stroke="#3b2a1e" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+                <path d="M172 94 L190 90 M173 100 L191 101" stroke="#3b2a1e" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+
+                <!-- Little raised happy paws (shown after Yes) -->
+                <g class="cat-happy-paws">
+                  <ellipse cx="72" cy="134" rx="11" ry="15" transform="rotate(-24 72 134)" fill="#fbf3e6" stroke="#3b2a1e" stroke-width="2.5"/>
+                  <ellipse cx="168" cy="134" rx="11" ry="15" transform="rotate(24 168 134)" fill="#fbf3e6" stroke="#3b2a1e" stroke-width="2.5"/>
+                </g>
+
+                <!-- Tiny blue rose held in front -->
+                <g transform="translate(120 156)">
+                  <path d="M0 24 L0 4" stroke="#6c8067" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M0 16 C-8 14, -12 10, -13 6 C-7 7, -3 10, 0 14 Z" fill="#8ea187" stroke="#3b2a1e" stroke-width="1"/>
+                  <circle cx="0" cy="-2" r="11" fill="#6b96b8" stroke="#3b2a1e" stroke-width="1.8"/>
+                  <path d="M-5 -2 C-4 -8, 6 -8, 6 -1 C6 4, -2 4, -2 -1" fill="none" stroke="#dcebf5" stroke-width="1.5" stroke-linecap="round"/>
+                </g>
+
+                <!-- Bottom seated paws -->
+                <ellipse cx="96" cy="186" rx="14" ry="8.5" fill="#fbf3e6" stroke="#3b2a1e" stroke-width="2.4"/>
+                <ellipse cx="144" cy="186" rx="14" ry="8.5" fill="#fbf3e6" stroke="#3b2a1e" stroke-width="2.4"/>
+              </svg>
+            </div>
+
+            <div class="ending-choices" id="endingChoices">
+              <button type="button" class="btn-primary" id="yesBtn1">Haan ❤️</button>
+              <button type="button" class="btn-primary btn-warm" id="yesBtn2">Haan, pakka 👀</button>
+            </div>
+
+            <div class="ending-yay-box" id="endingYayBox" aria-live="polite">
+              <p class="yay-heading">Yayy! I love you Arushi</p>
+              <p class="yay-sub">Ab 2027 humara saal hai ❤️</p>
+            </div>
+
+            <div class="ending-footer-link">
+              <button type="button" class="link-btn" id="rereadLetterBtn">Letter dobara padho</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var totalSteps = 7;
+      var currentStep = 1;
+      var isTransitioning = false;
+      var envelopeOpened = false;
+      var envelopeTimer = null;
+      var yayShown = false;
+
+      var topNav = document.getElementById('topNav');
+      var backBtn = document.getElementById('backBtn');
+      var stepDots = document.querySelectorAll('#stepDots .step-dot');
+      var petalsLayer = document.getElementById('petalsLayer');
+
+      function getScreen(step) {
+        return document.getElementById('screen-' + step);
+      }
+
+      function updatePetals() {
+        var shouldFall = currentStep === 3 || (currentStep === 7 && yayShown);
+        if (shouldFall) {
+          petalsLayer.classList.add('is-active');
+        } else {
+          petalsLayer.classList.remove('is-active');
+        }
+      }
+
+      function updateNav() {
+        if (currentStep === 1) {
+          topNav.classList.add('is-hidden');
+        } else {
+          topNav.classList.remove('is-hidden');
+        }
+        for (var i = 0; i < stepDots.length; i++) {
+          var dotStep = i + 1;
+          stepDots[i].classList.remove('is-active', 'is-done');
+          if (dotStep === currentStep) {
+            stepDots[i].classList.add('is-active');
+          } else if (dotStep < currentStep) {
+            stepDots[i].classList.add('is-done');
+          }
+        }
+      }
+
+      function goTo(targetStep) {
+        targetStep = Math.max(1, Math.min(totalSteps, Number(targetStep)));
+        if (isTransitioning || targetStep === currentStep) return;
+
+        isTransitioning = true;
+        var prevEl = getScreen(currentStep);
+        var nextEl = getScreen(targetStep);
+
+        if (envelopeTimer) {
+          clearTimeout(envelopeTimer);
+          envelopeTimer = null;
+        }
+
+        prevEl.classList.remove('is-visible');
+
+        setTimeout(function () {
+          prevEl.classList.remove('is-mounted');
+          currentStep = targetStep;
+          updateNav();
+          updatePetals();
+
+          nextEl.classList.add('is-mounted');
+          // Force reflow cleanly for opacity/transform transition
+          void nextEl.offsetWidth;
+          nextEl.classList.add('is-visible');
+          window.scrollTo({ top: 0, behavior: 'auto' });
+
+          setTimeout(function () {
+            isTransitioning = false;
+          }, 420);
+        }, 280);
+      }
+
+      // Wire generic [data-go] buttons
+      var goButtons = document.querySelectorAll('[data-go]');
+      for (var g = 0; g < goButtons.length; g++) {
+        goButtons[g].addEventListener('click', function () {
+          goTo(this.getAttribute('data-go'));
+        });
+      }
+
+      backBtn.addEventListener('click', function () {
+        if (currentStep > 1) {
+          goTo(currentStep - 1);
+        }
+      });
+
+      /* =========================
+         SCREEN 2: SEALED ENVELOPE
+         ========================= */
+      var envelopeBody = document.getElementById('envelopeBody');
+      var waxSealBtn = document.getElementById('waxSealBtn');
+      var envLetterPeek = document.getElementById('envLetterPeek');
+      var envHint = document.getElementById('envHint');
+      var envContinueBtn = document.getElementById('envContinueBtn');
+
+      function openEnvelope() {
+        if (envelopeOpened) {
+          goTo(3);
+          return;
+        }
+        envelopeOpened = true;
+        envHint.style.opacity = '0';
+
+        // 1. Crack line flashes briefly
+        envelopeBody.classList.add('is-cracking');
+
+        // 2. Wax halves split & fall away
+        setTimeout(function () {
+          envelopeBody.classList.add('is-cracked');
+        }, 160);
+
+        // 3. Top flap opens
+        setTimeout(function () {
+          envelopeBody.classList.add('is-flap-open');
+        }, 420);
+
+        // 4. Letter slides up
+        setTimeout(function () {
+          envelopeBody.classList.add('is-letter-up');
+          envContinueBtn.classList.add('is-shown');
+          envHint.textContent = 'Letter khul gaya...';
+          envHint.style.opacity = '1';
+        }, 820);
+
+        // 5. Gently move to New Year screen
+        envelopeTimer = setTimeout(function () {
+          if (currentStep === 2) {
+            goTo(3);
+          }
+        }, 2150);
+      }
+
+      waxSealBtn.addEventListener('click', openEnvelope);
+      envLetterPeek.addEventListener('click', function () {
+        if (envelopeOpened) goTo(3);
+        else openEnvelope();
+      });
+      envLetterPeek.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (envelopeOpened) goTo(3);
+          else openEnvelope();
+        }
+      });
+
+      /* =========================
+         SCREEN 3: COUNTDOWN TO 2027
+         ========================= */
+      var targetMs = new Date(2027, 0, 1, 0, 0, 0).getTime();
+      var cdLive = document.getElementById('countdownLive');
+      var cdZero = document.getElementById('countdownZero');
+      var cdDaysBox = document.getElementById('cdDaysBox');
+      var cdDaysSep = document.getElementById('cdDaysSep');
+      var cdDays = document.getElementById('cdDays');
+      var cdHours = document.getElementById('cdHours');
+      var cdMins = document.getElementById('cdMins');
+      var cdSecs = document.getElementById('cdSecs');
+      var countdownInterval = null;
+
+      function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function renderCountdown() {
+        var diff = targetMs - Date.now();
+        if (diff <= 0) {
+          cdLive.style.display = 'none';
+          cdZero.style.display = 'block';
+          if (countdownInterval) {
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+          }
+          return;
+        }
+        var totalSec = Math.floor(diff / 1000);
+        var days = Math.floor(totalSec / 86400);
+        var hrs = Math.floor((totalSec % 86400) / 3600);
+        var mins = Math.floor((totalSec % 3600) / 60);
+        var secs = totalSec % 60;
+
+        if (days > 0) {
+          cdDaysBox.style.display = 'block';
+          cdDaysSep.style.display = 'inline';
+          cdDays.textContent = pad2(days);
+        } else {
+          cdDaysBox.style.display = 'none';
+          cdDaysSep.style.display = 'none';
+        }
+        cdHours.textContent = pad2(hrs);
+        cdMins.textContent = pad2(mins);
+        cdSecs.textContent = pad2(secs);
+      }
+
+      renderCountdown();
+      countdownInterval = setInterval(renderCountdown, 1000);
+
+      /* =========================
+         SCREEN 4: THE LETTER
+         ========================= */
+      var letterParas = Array.prototype.slice.call(document.querySelectorAll('#letterPaper .letter-p'));
+      var fountainPen = document.getElementById('fountainPen');
+      var nextParaBtn = document.getElementById('nextParaBtn');
+      var showAllTopBtn = document.getElementById('showAllTopBtn');
+      var letterDoneBtn = document.getElementById('letterDoneBtn');
+      var letterProgress = document.getElementById('letterProgress');
+      var revealedCount = 2; // salutation (0) + first paragraph (1)
+      var totalParas = letterParas.length; // 12 items (0..11)
+
+      function updateLetterUI() {
+        var displayDone = Math.max(1, revealedCount - 1);
+        var displayTotal = totalParas - 1;
+        letterProgress.textContent = Math.min(displayDone, displayTotal) + ' / ' + displayTotal;
+
+        if (revealedCount >= totalParas) {
+          nextParaBtn.style.display = 'none';
+          showAllTopBtn.style.visibility = 'hidden';
+          letterDoneBtn.style.display = 'inline-flex';
+          letterProgress.style.display = 'none';
+          fountainPen.style.opacity = '0.95';
+        } else {
+          nextParaBtn.style.display = 'inline-flex';
+          showAllTopBtn.style.visibility = 'visible';
+          letterDoneBtn.style.display = 'none';
+          letterProgress.style.display = 'block';
+        }
+      }
+
+      function revealNextPara() {
+        if (revealedCount >= totalParas) return;
+        var p = letterParas[revealedCount];
+        p.classList.remove('is-hidden');
+        void p.offsetWidth;
+        p.classList.add('is-shown');
+        revealedCount += 1;
+        updateLetterUI();
+
+        // Gently keep the newly revealed paragraph comfortably in view
+        setTimeout(function () {
+          var rect = p.getBoundingClientRect();
+          if (rect.bottom > window.innerHeight - 90) {
+            window.scrollBy({ top: Math.min(rect.height + 70, 260), behavior: 'smooth' });
+          }
+        }, 90);
+      }
+
+      function showAllParas() {
+        for (var i = 0; i < totalParas; i++) {
+          letterParas[i].classList.remove('is-hidden');
+          letterParas[i].classList.add('is-shown');
+        }
+        revealedCount = totalParas;
+        updateLetterUI();
+      }
+
+      nextParaBtn.addEventListener('click', revealNextPara);
+      showAllTopBtn.addEventListener('click', showAllParas);
+      updateLetterUI();
+
+      /* =========================
+         SCREEN 5: POLAROID PHOTOS
+         ========================= */
+      var polaroidPhotos = document.querySelectorAll('.polaroid-photo');
+      for (var p = 0; p < polaroidPhotos.length; p++) {
+        (function (img) {
+          function markLoaded() {
+            if (img.naturalWidth > 0) {
+              img.classList.add('is-loaded');
+            } else {
+              img.remove();
+            }
+          }
+          if (img.complete) {
+            if (img.naturalWidth > 0) markLoaded();
+            else img.remove();
+          } else {
+            img.addEventListener('load', markLoaded);
+            img.addEventListener('error', function () {
+              img.remove();
+            });
+          }
+        })(polaroidPhotos[p]);
+      }
+
+      /* =========================
+         SCREEN 6: BOUQUET NOTES
+         ========================= */
+      var flowerNotes = [
+        'Tumhari smile meri favourite painting hai',
+        'Gussa bhi ho toh cute lagti ho',
+        '2027 me milna pakka',
+        'Meri artist, mujhe tum par proud hai'
+      ];
+      var seenFlowers = [false, false, false, false];
+      var flowerNodes = document.querySelectorAll('.bloom-flower');
+      var flowerNoteText = document.getElementById('flowerNoteText');
+      var flowerDotEls = document.querySelectorAll('#flowerDots .flower-dot');
+      var noteSwapTimer = null;
+
+      function selectFlower(node) {
+        var idx = Number(node.getAttribute('data-note-idx'));
+        if (isNaN(idx) || !flowerNotes[idx]) return;
+
+        seenFlowers[idx] = true;
+        if (flowerDotEls[idx]) {
+          flowerDotEls[idx].classList.add('is-seen');
+        }
+
+        // Gentle bounce animation on flower
+        node.classList.remove('is-popped');
+        void node.offsetWidth;
+        node.classList.add('is-popped');
+
+        if (noteSwapTimer) clearTimeout(noteSwapTimer);
+        flowerNoteText.classList.add('is-swapping');
+        noteSwapTimer = setTimeout(function () {
+          flowerNoteText.classList.remove('is-placeholder');
+          flowerNoteText.textContent = flowerNotes[idx];
+          flowerNoteText.classList.remove('is-swapping');
+        }, 160);
+      }
+
+      for (var f = 0; f < flowerNodes.length; f++) {
+        (function (node) {
+          node.addEventListener('click', function () {
+            selectFlower(node);
+          });
+          node.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              selectFlower(node);
+            }
+          });
+        })(flowerNodes[f]);
+      }
+
+      /* =========================
+         SCREEN 7: ENDING
+         ========================= */
+      var endingWrap = document.getElementById('endingWrap');
+      var yesBtn1 = document.getElementById('yesBtn1');
+      var yesBtn2 = document.getElementById('yesBtn2');
+      var rereadLetterBtn = document.getElementById('rereadLetterBtn');
+
+      function triggerYay() {
+        yayShown = true;
+        endingWrap.classList.add('is-yay');
+        void endingWrap.offsetWidth;
+        endingWrap.classList.add('is-yay-shown');
+        updatePetals();
+      }
+
+      yesBtn1.addEventListener('click', triggerYay);
+      yesBtn2.addEventListener('click', triggerYay);
+
+      rereadLetterBtn.addEventListener('click', function () {
+        showAllParas();
+        goTo(4);
+      });
+
+      // Initialize top nav state
+      updateNav();
+      updatePetals();
+    })();
+  </script>
+</body>
+</html>
